@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Elise Bry — Senior content designer at Nordstrom. I work at the intersection of language, systems, and scale.">
+  <title>Elise Bry — Content Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --text-primary: #1a1917;
+      --text-secondary: #5c5b58;
+      --text-tertiary: #9b9a96;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f7f6f3;
+      --bg-tertiary: #f0efe9;
+      --border-light: rgba(0,0,0,0.1);
+      --border-mid: rgba(0,0,0,0.18);
+      --accent: #3C3489;
+      --accent-light: #EEEDFE;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text-primary: #f0efe9;
+        --text-secondary: #b0afa8;
+        --text-tertiary: #6e6d68;
+        --bg-primary: #1a1917;
+        --bg-secondary: #212120;
+        --bg-tertiary: #282826;
+        --border-light: rgba(255,255,255,0.08);
+        --border-mid: rgba(255,255,255,0.15);
+        --accent: #AFA9EC;
+        --accent-light: #26215C;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Nav */
+    nav {
+      padding: 1.5rem 0;
+      border-bottom: 0.5px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      background: var(--bg-primary);
+      z-index: 10;
+    }
+
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-name {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 0 3.5rem;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: clamp(38px, 6vw, 54px);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--text-secondary);
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--text-secondary);
+      font-weight: 300;
+      max-width: 520px;
+      line-height: 1.65;
+      margin-bottom: 2rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 12px;
+      padding: 4px 13px;
+      border: 0.5px solid var(--border-mid);
+      border-radius: 20px;
+      color: var(--text-secondary);
+    }
+
+    /* Divider */
+    hr {
+      border: none;
+      border-top: 0.5px solid var(--border-light);
+      margin: 3rem 0;
+    }
+
+    /* Section */
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Case cards */
+    .case-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .case-card {
+      background: var(--bg-primary);
+      border: 0.5px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.75rem;
+      transition: border-color 0.15s;
+    }
+
+    .case-card:hover { border-color: var(--border-mid); }
+
+    .case-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .case-title {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .case-tag {
+      font-size: 11px;
+      padding: 3px 11px;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .tag-ai    { background: #EEEDFE; color: #3C3489; }
+    .tag-sys   { background: #E1F5EE; color: #085041; }
+    .tag-ux    { background: #FAEEDA; color: #633806; }
+    .tag-strat { background: #FAECE7; color: #712B13; }
+
+    @media (prefers-color-scheme: dark) {
+      .tag-ai    { background: #26215C; color: #CECBF6; }
+      .tag-sys   { background: #04342C; color: #9FE1CB; }
+      .tag-ux    { background: #412402; color: #FAC775; }
+      .tag-strat { background: #4A1B0C; color: #F5C4B3; }
+    }
+
+    .case-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 0.85rem;
+    }
+
+    .case-result {
+      font-size: 13px;
+      color: var(--text-tertiary);
+      border-left: 2px solid var(--border-mid);
+      padding-left: 12px;
+      line-height: 1.55;
+    }
+
+    .case-result strong {
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* About */
+    .about-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      max-width: 580px;
+    }
+
+    .about-text strong {
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .about-text p + p { margin-top: 1rem; }
+
+    /* Contact */
+    .contact-block {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: 2rem 2rem;
+    }
+
+    .contact-block p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      max-width: 460px;
+    }
+
+    .contact-link {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+
+    .contact-link:hover { border-color: var(--accent); }
+
+    /* Footer */
+    footer {
+      padding: 2rem 0 3rem;
+      border-top: 0.5px solid var(--border-light);
+      margin-top: 4rem;
+    }
+
+    footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .footer-updated {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      font-style: italic;
+    }
+
+    /* Responsive */
+    @media (max-width: 540px) {
+      .hero { padding: 3rem 0 2.5rem; }
+      .case-header { flex-direction: column; gap: 0.5rem; }
+      .case-tag { align-self: flex-start; }
+      nav .container { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a href="#" class="nav-name">Elise Bry</a>
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Content design</p>
+        <h1>Language at<br><em>the scale</em> of systems.</h1>
+        <p class="hero-desc">I'm a senior content designer at Nordstrom, where I design the words that power in-store retail technology — and build the workflows that make good language scale beyond me.</p>
+        <div class="hero-tags">
+          <span class="pill">Content systems</span>
+          <span class="pill">Microcopy</span>
+          <span class="pill">AI workflow design</span>
+          <span class="pill">Error states</span>
+          <span class="pill">Cross-functional facilitation</span>
+          <span class="pill">Retail technology</span>
+          <span class="pill">Style guides</span>
+          <span class="pill">Executive narrative</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <hr>
+        <p class="section-label">Selected work</p>
+        <div class="case-grid">
+
+          <div class="case-card">
+            <div class="case-header">
+              <h2 class="case-title">AI-assisted error messaging workflow</h2>
+              <span class="case-tag tag-ai">AI tooling</span>
+            </div>
+            <p class="case-desc">Built a Claude-powered workflow trained against the POS+ style guide to generate first-draft error messages. Reduced per-session time dramatically, then scaled the system to Engineering so they own first drafts — removing myself as a bottleneck by design.</p>
+            <p class="case-result"><strong>Result:</strong> Engineering now generates compliant error copy independently. Content design effort shifted from execution to review and quality oversight.</p>
+          </div>
+
+          <div class="case-card">
+            <div class="case-header">
+              <h2 class="case-title">POS+ error state system</h2>
+              <span class="case-tag tag-sys">Content systems</span>
+            </div>
+            <p class="case-desc">Sole content designer on Nordstrom's in-store point-of-sale platform. Designed and maintained error copy across payment failures, offline fallback states, cash drawer errors, void transaction failures, and split tender flows — each message written for a retail associate mid-transaction.</p>
+            <p class="case-result"><strong>Scope:</strong> Full ownership across onboarding, error states, and interaction copy for a system used by store associates nationwide.</p>
+          </div>
+
+          <div class="case-card">
+            <div class="case-header">
+              <h2 class="case-title">Personal Book seller tool</h2>
+              <span class="case-tag tag-ux">UX copy</span>
+            </div>
+            <p class="case-desc">Content design across a stylist-facing CRM tool — navigation labels, customer transfer and handoff features, AI-assisted outreach banners, and a self-serve brand outreach POC. Also developed the executive pitch deck narrative, persona names, and sizzle reel copy for senior leadership.</p>
+            <p class="case-result"><strong>Context:</strong> High-visibility product pitched to senior leadership, requiring both precision microcopy and executive-grade narrative.</p>
+          </div>
+
+          <div class="case-card">
+            <div class="case-header">
+              <h2 class="case-title">Time Entry redesign — AI collaboration case study</h2>
+              <span class="case-tag tag-strat">Strategy</span>
+            </div>
+            <p class="case-desc">Co-created a cross-functional Loom documenting how UX, Engineering, and Product used AI during a complex redesign. Core narrative: Engineering used AI to build a functional prototype, but without systems thinking — demonstrating where UX adds irreplaceable value when brought in early.</p>
+            <p class="case-result"><strong>Audience:</strong> Cross-functional leadership. Framing calibrated for non-design stakeholders.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <hr>
+        <p class="section-label">About</p>
+        <div class="about-text">
+          <p>I've been a professional writer for over a decade — starting in creative marketing before moving into UX in 2017. These days I spend most of my time thinking about <strong>how copy scales</strong>: how to build systems, train teammates, and design workflows so that good language can happen without me in the room.</p>
+          <p>I'm currently the sole content designer on POS+, Nordstrom's in-store point-of-sale platform — a system used by retail associates nationwide. I work cross-functionally with Engineering, Product, and UX design, with broad ownership across onboarding, error states, and AI-powered tooling.</p>
+          <p>I'm also cross-training in visual design, because I think the best content designers understand the whole canvas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <hr>
+        <p class="section-label">Contact</p>
+        <div class="contact-block">
+          <p>I'm always happy to talk content systems, AI workflows, or retail UX. Feel free to reach out.</p>
+          <a href="mailto:j.elise.bry@gmail.com" class="contact-link">j.elise.bry@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span class="footer-copy">© 2026 Elise Bry</span>
+      <span class="footer-updated">Last updated May 2026</span>
+    </div>
+  </footer>
+
+</body>
+</html>
